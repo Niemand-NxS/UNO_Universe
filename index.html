@@ -1,8 +1,9 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>UNO UNIVERSE</title>
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
+<script src="https://niemand-nxs.github.io/HUB/nxs-net.js"></script><title>UNO UNIVERSE</title>
 <meta name="theme-color" content="#0d1030"><meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="UNO UNIVERSE">
-<meta name="format-detection" content="telephone=no"><meta name="description" content="UNO UNIVERSE - die ultimative UNO-Spielesammlung: Online, gegen Bots und Pass &amp; Play.">
+<meta name="format-detection" content="telephone=no"><meta name="description" content="UNO UNIVERSE – acht UNO-Varianten im Browser: Classic, Flip, No Mercy, All Wild, Attack, Chaos, Speed und eigene Regeln. Online mit Freunden, gegen Bots oder Pass &amp; Play.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
@@ -415,4 +416,5 @@ function onMsg(tp,m){const t=tp.slice(T.length),s=m.toString();
  else if(k=='s'){joined=1;if(d.phase=='lobby')showLobby(d);else{mode='on';if(G&&G.win>=0&&d.win<0)PV=null;if(d.win<0){endDone=0;ov('')}render(d);if(d.win>=0)setTimeout(()=>over(d),700)}}}
 function chatBox(){ov(`<h3>Chat</h3>${['Gut gespielt!','Haha!','Beeil dich!','UNO!','Nimm das!'].map(t=>`<button onclick="pub('chat',{n:prof.name,t:'${t}'});toast('Gesendet');ov('')">${t}</button>`).join('')}<br><button onclick="ov('')">Schließen</button>`)}
 skin();menu();
-</script></body></html>
+</script><script src="https://niemand-nxs.github.io/HUB/nxs-chat.js" defer></script>
+</body></html>
