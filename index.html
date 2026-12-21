@@ -1,4 +1,9 @@
 <!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>UNO UNIVERSE</title>
+<meta name="theme-color" content="#0d1030"><meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="UNO UNIVERSE">
+<meta name="format-detection" content="telephone=no"><meta name="description" content="UNO UNIVERSE - die ultimative UNO-Spielesammlung: Online, gegen Bots und Pass &amp; Play.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
 :root{--bg:#0d1030;--bg2:#1c2260}body.t1{--bg:#062a1c;--bg2:#0f6b45}body.t2{--bg:#2a0a12;--bg2:#8a2236}
@@ -162,6 +167,9 @@ body.f1 .card{border-width:calc(var(--cw)*.08);border-radius:calc(var(--cw)*.24)
 @media (max-height:560px){.logo{width:min(40vw,230px);margin:0 auto 4px}}
 @media (min-width:900px) and (min-height:700px){.logo{width:min(40vw,540px)}}
 #ov.sheet{background:none;align-items:flex-end;pointer-events:none}#ov.sheet .ovb{pointer-events:auto;margin-bottom:max(16px,env(safe-area-inset-bottom));border-top-width:2px}
+html{background-color:#0d1030;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;position:fixed;inset:0;width:100%}
+input,select{-webkit-user-select:text;user-select:text;font-size:16px}
 </style></head><body><div id="app"></div><div id="ov"></div><div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.3.4/dist/mqtt.min.js"></script>
 <script>
@@ -318,7 +326,8 @@ const chv=(V,c,x='',st='')=>{const f=fc(V,c),l=LBL[f.v]||f.v;return `<div class=
 function render(V){render0(V);post(V)}
 const SEAT={1:[[50,12,'t']],2:[[17,27,'l'],[83,27,'r']],3:[[11,34,'l'],[50,11,'t'],[89,34,'r']]};
 const ofan=(n,o)=>{const m=Math.min(n,12),d=Math.min(7,70/Math.max(m,1));return `<div class=fi>${Array.from({length:m},(_,k)=>`<div class="oc card back b${set.back}" style="transform:rotate(${(k-(m-1)/2)*d}deg)"></div>`).join('')}</div>`};
-const skin=()=>{document.body.className='t'+set.table+' f'+(set.face||0)};
+const TC=['#0d1030','#062a1c','#2a0a12','#14202b','#1d0b36','#032b33','#3a0f2a','#000000'];
+const skin=()=>{document.body.className='t'+set.table+' f'+(set.face||0);const c=TC[set.table]||TC[0];document.querySelector('meta[name=theme-color]').content=c;document.documentElement.style.backgroundColor=c};
 const RING=`<svg viewBox="-60 -60 120 120">${[0,120,240].map(a=>`<g transform="rotate(${a})"><path d="M52 0 A52 52 0 0 1 17.8 48.9" fill="none" stroke="#ffffffaa" stroke-width="3" stroke-linecap="round"/><path transform="rotate(70) translate(52 0) rotate(90)" d="M-7,-8 L9,0 L-7,8 Z" fill="#ffffffee"/></g>`).join('')}</svg>`;
 const jt=(d,m)=>(d*m)%17-8,tfm=d=>`translate(${jt(d,53)*.5}px,${jt(d,29)*.5}px) rotate(${jt(d,37)*.9}deg)`;
 function render0(V){G=V;if(!PV||V.dc<(PILE.length?PILE[PILE.length-1].dc:0))PILE=[];if(!PILE.length||PILE[PILE.length-1].dc!=V.dc){PILE.push({c:V.top,dc:V.dc});if(PILE.length>7)PILE.shift()}
