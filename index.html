@@ -150,6 +150,18 @@ input[type=checkbox]{accent-color:#43a047;width:22px;height:22px}.bnr{top:28%}
 @media (min-height:561px){.bnr{font-size:clamp(24px,5.5vw,46px)}}
 @media (min-width:900px) and (min-height:700px){.piles{--cw:min(112px,13vh)}.piles{gap:34px}.ring{--rs:min(34vh,320px)}.ptr i{left:calc(min(34vh,320px)/2 + 4px)}:root{--osz:40px;--r0:46px}.plate{padding:7px 14px 6px}.plate .avt{width:42px;height:42px;font-size:19px}.plate small{font-size:14px}}
 @media (min-width:900px) and (min-height:700px){.core{top:58%}}
+
+.card{border-width:calc(var(--cw)*.09);border-radius:calc(var(--cw)*.2);box-shadow:0 0 0 1px #0006,0 5px 12px #0008}
+.card .ov2{inset:7% 9%}
+.back{border-color:#111;box-shadow:0 0 0 1px #ffffff40,3px 3px 0 #ffffff55,6px 6px 0 #ffffff30,0 8px 16px #000a}
+.oc.card{border-width:calc(var(--osz)*.09);border-radius:calc(var(--osz)*.2);border-color:#111;box-shadow:0 0 0 1px #ffffff40,0 2px 4px #0007}
+.prev .card{border-width:3px;border-radius:8px}
+body.f1 .card{border-width:calc(var(--cw)*.08);border-radius:calc(var(--cw)*.24)}body.f2 .card{border-color:#111}
+.hand .card.play{box-shadow:0 0 0 3px #fdd835,0 8px 16px #000a}.disc .card.cW{box-shadow:0 0 0 5px var(--k),0 5px 12px #0008}
+.logo{width:min(80vw,400px);margin:4px auto 10px;font-size:0;line-height:0;text-shadow:none;animation:in .6s}.logo svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 14px #0009)}
+@media (max-height:560px){.logo{width:min(40vw,230px);margin:0 auto 4px}}
+@media (min-width:900px) and (min-height:700px){.logo{width:min(40vw,540px)}}
+#ov.sheet{background:none;align-items:flex-end;pointer-events:none}#ov.sheet .ovb{pointer-events:auto;margin-bottom:max(16px,env(safe-area-inset-bottom));border-top-width:2px}
 </style></head><body><div id="app"></div><div id="ov"></div><div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.3.4/dist/mqtt.min.js"></script>
 <script>
@@ -171,6 +183,18 @@ speed:{n:'UNO Speed',i:'S',d:'Nur 8 Sekunden pro Zug, sonst wird gezogen.',f:['8
 custom:{n:'UNO Custom',i:'+',d:'Eigene Regeln kombinieren.',f:['Stapeln an/aus','7-0 Handtausch','Zeitlimit & Starthand'],pv:[['G','7'],['R','0'],['W','★']]}};
 const rules=(v,o={})=>({sz:7,stack:v=='nomercy'?1:0,du:v=='nomercy'?1:0,elim:v=='nomercy'?25:0,timer:v=='speed'?8:0,z:0,...(v=='custom'?o:{})});
 let prof=LS('p',{name:'Spieler',av:'#1e88e5'}),st=LS('s',{w:0,l:0,r:0}),set=LS('c',{back:0,table:0});
+const LOGO=`<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UNO UNIVERSE">
+<g transform="rotate(-6 200 120)">
+<g transform="rotate(-14 200 105)"><ellipse cx="200" cy="105" rx="185" ry="42" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3.5"/></g>
+<ellipse cx="200" cy="100" rx="152" ry="80" fill="#111"/>
+<ellipse cx="200" cy="100" rx="144" ry="72" fill="#e53935" stroke="#fff" stroke-width="9"/>
+<ellipse cx="200" cy="100" rx="120" ry="52" fill="none" stroke="#b71c1c" stroke-width="3"/>
+<g transform="rotate(-14 200 105)"><path d="M15 105 A185 42 0 0 0 385 105" fill="none" stroke="#fff" stroke-width="4" stroke-opacity=".9"/><circle cx="382.2" cy="112.3" r="10" fill="#1e88e5" stroke="#fff" stroke-width="3.5"/><circle cx="298.0" cy="140.6" r="10" fill="#43a047" stroke="#fff" stroke-width="3.5"/><circle cx="76.2" cy="136.2" r="10" fill="#fdd835" stroke="#fff" stroke-width="3.5"/><circle cx="17.8" cy="112.3" r="10" fill="#e53935" stroke="#fff" stroke-width="3.5"/></g>
+<text x="205" y="132" text-anchor="middle" font-size="104" font-family="'Arial Black','Segoe UI Black','Trebuchet MS',Impact,sans-serif" font-style="italic" font-weight="900" textLength="232" lengthAdjust="spacingAndGlyphs" fill="#111" stroke="#111" stroke-width="10" stroke-linejoin="round">UNO</text>
+<text x="200" y="126" text-anchor="middle" font-size="104" font-family="'Arial Black','Segoe UI Black','Trebuchet MS',Impact,sans-serif" font-style="italic" font-weight="900" textLength="232" lengthAdjust="spacingAndGlyphs" fill="#fdd835" stroke="#111" stroke-width="8" stroke-linejoin="round" paint-order="stroke">UNO</text>
+<rect x="62" y="196" width="276" height="38" rx="10" fill="#111" stroke="#fff" stroke-width="3"/>
+<text x="200" y="224" text-anchor="middle" font-size="26" font-family="'Arial Black','Segoe UI Black','Trebuchet MS',Impact,sans-serif" font-style="italic" font-weight="900" textLength="240" lengthAdjust="spacing" fill="#fff" letter-spacing="6">UNIVERSE</text>
+</g></svg>`;
 const AV=['#e53935','#1e88e5','#43a047','#f9a825','#8e24aa','#fb8c00','#00acc1','#d81b60'];const avh=(a,n)=>`<span class=avt style="--c:${a&&a[0]=='#'?a:AV[1]}">${(String(n||'?').trim()[0]||'?').toUpperCase()}</span>`;const ico=k=>`<span class=mono style="--a:${ACC[k]}">${VAR[k].i}</span>`;
 
 // ===== Spielregeln / Engine =====
@@ -253,11 +277,11 @@ const mkView=(S,m)=>({v:S.v,R:S.R,cur:S.cur,dir:S.dir,col:S.col,side:S.side,pend
 // ===== Steuerung =====
 let S,CFG,G,mode='bot',V0='classic',hid=false,uno=false,sortOn=false,BT,TI,endDone=0,mq,code,isHost=false,joined=0,players=[],CFGO,rooms={};
 const myId=Math.random().toString(36).slice(2,8),T='unouniverse/v1/';
-const ov=h=>{$('#ov').innerHTML=h?'<div class=ovb>'+h+'</div>':''};
+const ov=(h,c)=>{const e=$('#ov');e.className=c||'';e.innerHTML=h?'<div class=ovb>'+h+'</div>':''};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)};
 const stopAll=()=>{clearTimeout(BT);clearInterval(TI)};
 const unlocked=(k,i)=>st.w>=[[0,3,10],[0,1,5]][k][i];
-function menu(){stopAll();ov('');skin();$('#app').innerHTML=`<div class=menu><div class=fan>${['R','Y','G','B','W'].map((c,i)=>`<div class="card c${c}" style="--r:${(i-2)*14}deg;--y:${Math.abs(i-2)*10}px"><div class=ov2><b>${['7','⇄','+2','⊘','★'][i]}</b></div></div>`).join('')}</div><h1 class=logo>UNO<br><span>UNIVERSE</span></h1>
+function menu(){stopAll();ov('');skin();$('#app').innerHTML=`<div class=menu><h1 class=logo>${LOGO}</h1>
 <div class="row modes"><button class=big onclick="pick('on')"><b>Online</b><small>Mit Freunden spielen</small></button><button class=big onclick="pick('bot')"><b>Gegen Bots</b><small>3 Schwierigkeitsstufen</small></button><button class=big onclick="pick('pp')"><b>Pass &amp; Play</b><small>Ein Gerät, bis zu 4 Spieler</small></button></div>
 <div class="row sec"><button onclick=profile()>Profil &amp; Statistik</button><button onclick=sets()>Einstellungen</button></div></div>`}
 function pick(m){mode=m;variants()}
@@ -265,15 +289,16 @@ function variants(){$('#app').innerHTML=`<header><button onclick=menu()>←</but
 const sel=(id,a,d)=>`<select id=${id}>${a.map(x=>`<option ${x==d?'selected':''}>${x}</option>`).join('')}</select>`;
 function setup(v){V0=v;const m=mode;$('#app').innerHTML=`<header><button onclick=variants()>←</button><h2>${ico(v)} ${VAR[v].n}</h2></header><div class=form>
 ${m=='bot'?`<label>Anzahl Bots ${sel('nb',[1,2,3],2)}</label><label>Schwierigkeit <select id=lv><option value=1>Einfach<option value=2 selected>Normal<option value=3>Schwer</select></label>`:''}
-${m=='pp'?`<label>Spieler <select id=np onchange=nm()><option>2<option>3<option>4</select></label>${[0,1,2,3].map(i=>`<label id=nl${i}>Name ${i+1}<input type=text id=n${i} value="${i?'Spieler '+(i+1):prof.name}"></label>`).join('')}`:''}
+${m=='pp'?`<label>Spieler <select id=np onchange=nm()>${[2,3,4].map(k=>`<option ${k==LS('np',2)?'selected':''}>${k}</option>`).join('')}</select></label>${[0,1,2,3].map(i=>`<label id=nl${i}>Name ${i+1}<input type=text id=n${i} maxlength=14 oninput=savePn() value="${PN()[i]}"></label>`).join('')}`:''}
 ${m=='on'?`<label>Max. Spieler ${sel('mx',[2,3,4],4)}</label><label>Öffentlicher Raum <input type=checkbox id=pb checked></label>`:''}
 <label>Runden ${sel('rn',[1,3,5],1)}</label>
 ${v=='custom'?`<label>Karten stapeln <input type=checkbox id=o_s></label><label>Ziehen bis spielbar <input type=checkbox id=o_d></label><label>7-0 Handtausch <input type=checkbox id=o_z></label><label>Zeitlimit <select id=o_t><option value=0>Aus<option value=10>10 s<option value=20>20 s</select></label><label>Starthand ${sel('o_h',[5,7,10],7)}</label>`:''}
 ${m=='on'?`<button class=go onclick=host()>Raum erstellen</button><hr><label>Einladungscode <input type=text id=jc maxlength=4 style="text-transform:uppercase"></label><button class=go style="background:#1e88e5" onclick="join($('#jc').value)">Beitreten</button><h3>Öffentliche Räume</h3><div id=rooms>Verbinde …</div>`:`<button class=go onclick=startLocal()>Spiel starten</button>`}</div>`;
  if(m=='pp')nm();if(m=='on'&&!window.mqtt)g('rooms').textContent='Keine Verbindung zum Online-Dienst. Bitte Internetverbindung prüfen.';else if(m=='on')mqc(undefined,()=>{mq.subscribe(T+'lobby/+');rl()})}
-const g=id=>$('#'+id);const nm=()=>{const k=+g('np').value;[0,1,2,3].forEach(i=>g('nl'+i).style.display=i<k?'':'none')};
+const g=id=>$('#'+id);const PN=()=>{const a=LS('pn',[]);return [0,1,2,3].map(i=>a[i]||(i?'Spieler '+(i+1):prof.name))},savePn=()=>SV('pn',[0,1,2,3].map(i=>g('n'+i)?g('n'+i).value.trim():''));
+const nm=()=>{const k=+g('np').value;SV('np',k);[0,1,2,3].forEach(i=>g('nl'+i).style.display=i<k?'':'none')};
 const opts=()=>({stack:g('o_s')?+g('o_s').checked:0,du:g('o_d')?+g('o_d').checked:0,z:g('o_z')?+g('o_z').checked:0,timer:g('o_t')?+g('o_t').value:0,sz:g('o_h')?+g('o_h').value:7});
-function startLocal(){let pl;
+function startLocal(){let pl;if(mode=='pp')savePn();
  if(mode=='bot'){const lv=+g('lv').value;pl=[{name:prof.name,av:prof.av},...Array.from({length:+g('nb').value},(_,i)=>({name:'Bot '+(i+1),av:AV[4+i],bot:lv}))]}
  else pl=Array.from({length:+g('np').value},(_,i)=>({name:g('n'+i).value||'Spieler '+(i+1),av:AV[i]}));
  CFG={v:V0,pl,opt:opts(),rounds:+g('rn').value,round:1};begin()}
@@ -286,8 +311,8 @@ function loop(){stopAll();const V=mkView(S,mode=='pp'?S.cur:0);render(V);if(mode
  const lim=S.R.timer||(mode=='on'?45:0);
  if(lim&&!p.bot&&!(mode=='pp'&&hid)){const t0=Date.now();TI=setInterval(()=>{const l=Math.ceil(lim-(Date.now()-t0)/1000),e=$('#tm');if(e)e.textContent=l+' s';if(l<=0){clearInterval(TI);timeout()}},500)}}
 function timeout(){if(S.R.timer||mode!='on'){doAct(S.cur,{t:'draw'});if(S.drew&&S.win<0)doAct(S.cur,{t:'draw'})}else doAct(S.cur,bot(S,S.cur))}
-function doAct(i,a){const e=act(S,i,a);if(e){toast('Ungültiger Zug');return}if(mode=='pp')hid=true;loop()}
-function handoff(){ov(`<h2>Gerät an ${S.P[S.cur].name} weitergeben</h2><p>Die Hand ist verborgen.</p><button onclick=reveal()>Ich bin ${S.P[S.cur].name} – Hand zeigen</button>`)}
+function doAct(i,a){const pc=S.cur,e=act(S,i,a);if(e){toast('Ungültiger Zug');return}if(mode=='pp'&&S.cur!=pc&&S.win<0)hid=true;loop()}
+function handoff(){const n=S.P[S.cur].name;ov(`<b>Gerät an ${n} weitergeben</b><br><button onclick=reveal()>Ich bin ${n} – Hand zeigen</button>`,'sheet')}
 function reveal(){hid=false;ov('');loop()}
 const chv=(V,c,x='',st='')=>{const f=fc(V,c),l=LBL[f.v]||f.v;return `<div class="card c${f.c} ${V.side?'dk':''} ${x}" style="${st}"><i class=cn>${l}</i><div class=ov2><b>${l}</b></div><i class=cn2>${l}</i></div>`};
 function render(V){render0(V);post(V)}
@@ -308,7 +333,7 @@ ${opp.map((i,k)=>{const p=V.P[i],[x,y,o]=pos[k],a=i==V.cur&&live;return `<div da
 <div><div class="card back b${set.back}" onclick=draw()><span class=ub>UNO</span><b>${V.dn}</b></div><small>${my?(V.pend?'Ziehen +'+V.pend:V.drew?'Passen':'Ziehen'):'&nbsp;'}</small></div>
 <div><div class="disc c${V.col}"><div class=thick style="--th:${Math.min(9,1+(V.dc>>1))}"></div>${PILE.slice(0,-1).map(e=>chv(V,e.c,'old',`position:absolute;left:0;top:0;transform:${tfm(e.dc)}`)).join('')}${ch(V.top,'topc',`transform:${tfm(V.dc)}`)}${V.pend?`<em>+${V.pend}</em>`:''}</div></div></div>
 <div class=last>${V.log[V.log.length-1]||''}</div></div></div>
-<div class="me ${my?'act':''}"><b>${avh(me.av,me.name)} ${me.name}</b>${my&&V.hand.length==2?`<button class="unob ${uno?'on':''}" onclick="uno=!uno;render(G)">UNO ansagen</button>`:''}${V.hand.length>=5?'<button onclick="sortOn=!sortOn;render(G)">Sortieren</button>':''}</div>
+<div class="me ${my?'act':''}"><b>${avh(me.av,me.name)} ${me.name}</b>${my&&V.hand.length==2?`<button class="unob ${uno?'on':''}" onclick="uno=!uno;render(G)">UNO ansagen</button>`:''}${V.hand.length>=5&&!hid?'<button onclick="sortOn=!sortOn;render(G)">Sortieren</button>':''}</div>
 <div class="hand ${my?'act':''}">${hid?'':ord.map((i,k)=>{const m=ord.length,r=(k-(m-1)/2)*Math.min(5,36/m);return `<div data-i="${i}" onclick="clickC(${i})">${ch(V.hand[i],(my?(ok(V,V.hand[i])?'play':'dim'):'')+(PV?'':' dealt'),`--r:${r}deg;--y:${Math.abs(r)*1.2}px;animation-delay:${k*60}ms`)}</div>`}).join('')}</div>`}
 let flyFrom=null,PV=null,picking=0,PILE=[];
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -329,10 +354,10 @@ function post(V){const P=PV;PV={dc:V.dc,n:V.hand.length,ns:V.P.map(p=>p.n)};
  const pt=document.querySelector('.ptr'),pl=document.querySelector('.piles');
  if(pt&&pl&&V.win<0){const c=pl.getBoundingClientRect(),cx=c.left+c.width/2,cy=c.top+c.height/2,sc=V.cur==V.me?null:document.querySelector(`.seat[data-i="${V.cur}"]`),hd=document.querySelector('.hand').getBoundingClientRect(),r=sc?sc.getBoundingClientRect():hd,tx=sc?r.left+r.width/2:cx,ty=sc?r.top+r.height/2:r.top+r.height/2;pt.style.transform=`rotate(${Math.atan2(ty-cy,tx-cx)*180/Math.PI}deg)`}
  if(pl){const c=pl.getBoundingClientRect();document.querySelectorAll('.seat').forEach(e=>{const r=e.getBoundingClientRect(),dx=c.left+c.width/2-(r.left+r.width/2),dy=c.top+c.height/2-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,f=e.querySelector('.fi');if(f){f.style.left=`calc(50% + ${dx/d}*var(--r0))`;f.style.top=`calc(50% + ${dy/d}*var(--r0))`;f.style.transform=`rotate(${Math.atan2(dx,-dy)*180/Math.PI}deg)`}})}
- if(!P||hid)return;const pile=document.querySelector('.piles .back'),pr=pile&&pile.getBoundingClientRect();
- if(V.dc>P.dc){let r=null;if(flyFrom&&Date.now()-flyFrom.t<4000)r=flyFrom.r;else if(V.lp!=V.me){const o=document.querySelector(`.seat[data-i="${V.lp}"]`);r=o&&o.getBoundingClientRect()}
+ if(!P)return;const pile=document.querySelector('.piles .back'),pr=pile&&pile.getBoundingClientRect();
+ if(V.dc>P.dc){let r=null;if(flyFrom&&Date.now()-flyFrom.t<4000&&(mode!='pp'||V.lp==V.me))r=flyFrom.r;else if(V.lp!=V.me){const o=document.querySelector(`.seat[data-i="${V.lp}"]`);r=o&&o.getBoundingClientRect()}
   flyFrom=null;if(r)fly(document.querySelector('.disc .topc'),r);setTimeout(()=>banner(V),r?420:0)}
- if(pr&&V.hand.length>P.n)for(let k=P.n;k<V.hand.length&&k<P.n+6;k++){const e=document.querySelector(`.hand [data-i="${k}"] .card`);if(e)ghost(pr,e.getBoundingClientRect(),(k-P.n)*90,e)}
+ if(pr&&!hid&&V.hand.length>P.n)for(let k=P.n;k<V.hand.length&&k<P.n+6;k++){const e=document.querySelector(`.hand [data-i="${k}"] .card`);if(e)ghost(pr,e.getBoundingClientRect(),(k-P.n)*90,e)}
  if(pr)V.P.forEach((p,i)=>{const o=i!=V.me&&document.querySelector(`.seat[data-i="${i}"]`);if(o&&p.n>(P.ns[i]||0))for(let k=0;k<Math.min(3,p.n-P.ns[i]);k++)ghost(pr,o.getBoundingClientRect(),k*110)})}
 function rc(i){const e=document.querySelector(`.hand [data-i="${i}"] .card`);return e&&e.getBoundingClientRect()}
 function clickC(i){if(G.cur!=G.me||hid||G.win>=0||picking)return;const c=G.hand[i];if(!ok(G,c))return toast('Nicht spielbar');
